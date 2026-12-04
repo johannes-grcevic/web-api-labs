@@ -30,7 +30,14 @@ router.post('/', asyncHandler(async (req, res) => {
 }));
 
 async function registerUser(req, res) {
-    // Add input validation logic here
+    // Password must be at least 8 characters, including one uppercase letter, one lowercase letter, one number, and one special character
+    const passwStrengthPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
+    const isValidPassword = passwStrengthPattern.test(req.body.password)
+
+    if (!isValidPassword) {
+        return res.status(422).json({ success: false, msg: 'Password does not meet requirements.' });
+    }
+
     await User.create(req.body);
     res.status(201).json({ success: true, msg: 'User successfully created.' });
 }
