@@ -9,14 +9,28 @@ const SignUpPage = () => {
   const [password, setPassword] = useState("");
   const [passwordAgain, setPasswordAgain] = useState("");
   const [registered, setRegistered] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const register = async () => {
-    let passwordRegEx = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
-    const validPassword = passwordRegEx.test(password);
+    setErrorMessage("");
 
-    if (validPassword && password === passwordAgain) {
-      let result = await context.register(userName, password);
-      setRegistered(result);
+    if (password !== passwordAgain) {
+      setErrorMessage("Passwords do not match.");
+      return;
+    }
+
+    const passwordRegEx = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    if (!passwordRegEx.test(password)) {
+      setErrorMessage("Password must meet the requirements shown above.");
+      return;
+    }
+
+    const result = await context.register(userName, password);
+
+    if (result.success) {
+      setRegistered(true);
+    } else {
+      setErrorMessage(result.msg);
     }
   };
 
@@ -63,6 +77,12 @@ const SignUpPage = () => {
             setPasswordAgain(e.target.value);
           }}
         />
+
+        {errorMessage && (
+          <Typography color="error" role="alert">
+            {errorMessage}
+          </Typography>
+        )}
 
         <Button variant="contained" onClick={register}>
           Register
