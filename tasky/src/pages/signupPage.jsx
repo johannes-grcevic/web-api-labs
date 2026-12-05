@@ -1,49 +1,75 @@
+import { useContext, useState } from "react";
+import { Navigate } from "react-router";
+import { AuthContext } from "../contexts/authContext";
 import { Container, Typography, TextField, Button, Stack } from "@mui/material";
-import { useState } from 'react';
 
 const SignUpPage = () => {
+  const context = useContext(AuthContext);
+  const [userName, setUserName] = useState("");
+  const [password, setPassword] = useState("");
+  const [passwordAgain, setPasswordAgain] = useState("");
+  const [registered, setRegistered] = useState(false);
 
-    const [userName, setUserName] = useState("");
-    const [password, setPassword] = useState("");
-    const [passwordAgain, setPasswordAgain] = useState("");
+  const register = async () => {
+    let passwordRegEx = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
+    const validPassword = passwordRegEx.test(password);
 
-    return (
-        <Container maxWidth="xs" sx={{ mt: 4, textAlign: "center" }}>
-            <Stack spacing={2}>
-                <Typography variant="h4">
-                    SignUp page
-                </Typography>
+    if (validPassword && password === passwordAgain) {
+      let result = await context.register(userName, password);
+      setRegistered(result);
+    }
+  };
 
-                <Typography>
-                    You must register a username and password to log in.
-                    Usernames must be unique and passwords must contain a
-                    minimum of 8 characters (with at least one uppercase
-                    letter, one lowercase letter, one number, and one symbol).
-                </Typography>
+  if (registered === true) {
+    return <Navigate to="/login" />;
+  }
 
-                <TextField
-                    label="User name"
-                    value={userName}
-                />
+  return (
+    <Container maxWidth="xs" sx={{ mt: 4, textAlign: "center" }}>
+      <Stack spacing={2}>
+        <Typography variant="h4">
+          SignUp page
+        </Typography>
 
-                <TextField
-                    label="Password"
-                    type="password"
-                    value={password}
-                />
+        <Typography>
+          You must register a username and password to log in.
+          Usernames must be unique and passwords must contain a
+          minimum of 8 characters (with at least one uppercase
+          letter, one lowercase letter, one number, and one symbol).
+        </Typography>
 
-                <TextField
-                    label="Password again"
-                    type="password"
-                    value={passwordAgain}
-                />
+        <TextField
+          label="User name"
+          value={userName}
+          onChange={e => {
+            setUserName(e.target.value);
+          }}
+        />
 
-                <Button variant="contained">
-                    Register
-                </Button>
-            </Stack>
-        </Container>
-    );
+        <TextField
+          label="Password"
+          type="password"
+          value={password}
+          onChange={e => {
+            setPassword(e.target.value);
+          }}
+        />
+
+        <TextField
+          label="Password again"
+          type="password"
+          value={passwordAgain}
+          onChange={e => {
+            setPasswordAgain(e.target.value);
+          }}
+        />
+
+        <Button variant="contained" onClick={register}>
+          Register
+        </Button>
+      </Stack>
+    </Container>
+  );
 };
 
 export default SignUpPage;
