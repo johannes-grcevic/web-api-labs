@@ -1,6 +1,8 @@
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
+import MenuItem from '@mui/material/MenuItem';
+
 
 const AddTaskForm = (props) => {
 
@@ -36,6 +38,22 @@ const AddTaskForm = (props) => {
 
       <div>
         <TextField
+          required
+          select
+          name="priority"
+          label="Priority"
+          defaultValue={"Low"}
+          slotProps={{ inputLabel: { shrink: true } }}
+          onChange={(event) => props.change(event)}
+        >
+          <MenuItem key={"Low"} value={"Low"}> Low </MenuItem>
+          <MenuItem key={"Medium"} value={"Medium"}> Medium </MenuItem>
+          <MenuItem key={"High"} value={"High"}> High </MenuItem>
+        </TextField>
+      </div>
+
+      <div>
+        <TextField
           name="description"
           id="outlined-multiline-static"
           label="Task Details"
@@ -54,15 +72,15 @@ const AddTaskForm = (props) => {
           sx={{
             m: 1,
             p: 1,
-            width: '95%',
-            backgroundColor: '#4a148c',
+            width: '95%'
           }}
         >
           Add Task
         </Button>
       </div>
     </Box>
+
   )
-}
+};
 
 export default AddTaskForm;

@@ -6,6 +6,7 @@ import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
+import Chip from '@mui/material/Chip';
 
 const Task = (props) => {
 
@@ -47,6 +48,24 @@ const Task = (props) => {
                         >
                             Due: {props.deadline}
                         </Typography>
+                    </Box>
+
+                    <Box
+                        sx={{
+                            display: 'flex',
+                            justifyContent: 'center',
+                            padding: '10px',
+                            mb: '20px'
+                        }}
+                    >
+                        <Chip
+                            label={props.priority}
+                            sx={{
+                                backgroundColor:
+                                    props.priority === "Low" ? 'green' :
+                                        props.priority === "Medium" ? 'goldenrod' : 'red'
+                            }}
+                        />
                     </Box>
 
                     <Typography
